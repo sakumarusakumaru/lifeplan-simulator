@@ -1,6 +1,6 @@
 """家族の例の画像を仕上げる（Pillow だけで動く）。
 
-使い方: python3 -I scripts/note/make_images.py <80_outbox/lifeplan-note>
+使い方: python3 -I scripts/note/make_images.py <70_invention/lifeplan-sns（images と research/data を持つフォルダ）>
   - images/raw/<家族>__<条件>__assets.png（capture.mjs の出力）と data/results.json を読む
   - images/<家族>/compare.gif … 条件ごとの「資産の推移」を、上に条件の名前と結果を添えて切り替える
   - images/<家族>/cover.png  … note の見出し画像（1280×670）
@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = sys.argv[1]
 RAW = os.path.join(ROOT, "images", "raw")
-RES = json.load(open(os.path.join(ROOT, "data", "results.json"), encoding="utf-8"))
+RES = json.load(open(os.path.join(ROOT, "research", "data", "results.json"), encoding="utf-8"))
 
 FONT_B = "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc"
 FONT_R = "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc"

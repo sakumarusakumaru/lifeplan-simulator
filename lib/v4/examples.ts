@@ -1,6 +1,6 @@
 // note・X の記事「この家族の場合は？」で使う家族の設定（/example?id=… でサイトにも読み込める）。
 // 数字はすべてこのシミュレーターの計算（lib/v4/calc）で出す。記事に書く数字は compute.ts の出力から取る。
-// 設定の根拠は 80_outbox/lifeplan-note/2026_1129_ライフプラン家族の例の調査_ver1.md
+// 設定の根拠は 70_invention/lifeplan-sns/research/2026_1129_ライフプラン家族の例の調査_ver1.md（vault の中）
 import { DEFAULT_PLAN, EMPTY_PLAN } from "./calc/defaults";
 import type { HomeLoanPart, Job, Kid, PlanInput, SchoolType } from "./calc/types";
 
