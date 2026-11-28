@@ -4,10 +4,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { CfTop } from "@/components/cf/CfTop";
+import { IS_CF } from "@/lib/site";
+
 const CONSENT_KEY = "lp_consent_v1";
 const GUIDE_KEY = "lp_guide_v4";
 
+// 新しいサイト（Cloudflare）は別のトップを出す（lib/site.ts）
 export default function LandingPage() {
+  return IS_CF ? <CfTop /> : <MainLanding />;
+}
+
+function MainLanding() {
   const router = useRouter();
   const [agreed, setAgreed] = useState(false);
   const [hasPrev, setHasPrev] = useState(false);

@@ -23,6 +23,7 @@ import { usePlanStore } from "@/store/v4/plan-store";
 import { useDisplayConverter } from "@/store/v4/useSimResult";
 import { loanParts } from "@/lib/v4/calc/homeLoan";
 import type { DrawOrderMode, PlanInput } from "@/lib/v4/calc/types";
+import { hasScreen } from "@/lib/site";
 
 const fmt = (yen: number) => {
   const sign = yen < 0 ? "-" : "";
@@ -822,17 +823,19 @@ export default function SuggestPage() {
         >
           ← レポートに戻る
         </Link>
+        {hasScreen("risk") ? (
         <Link
-          href="/v6/risk"
-          className="flex-1 py-3 text-center text-xs font-bold text-white transition-colors hover:opacity-80"
-          style={{
-            background: "var(--lp-primary)",
-            border: "1.5px solid #0a0a0a",
-            borderRadius: 10,
-          }}
-        >
-          もしもを見る →
-        </Link>
+            href="/v6/risk"
+            className="flex-1 py-3 text-center text-xs font-bold text-white transition-colors hover:opacity-80"
+            style={{
+              background: "var(--lp-primary)",
+              border: "1.5px solid #0a0a0a",
+              borderRadius: 10,
+            }}
+          >
+            もしもを見る →
+          </Link>
+        ) : null}
       </div>
 
       <p className="mt-4 text-[9px] leading-relaxed text-[#0a0a0a]/40">

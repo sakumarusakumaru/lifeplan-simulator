@@ -26,6 +26,16 @@
   --lp-info: #8fc1e0;
 }
 
+/* 新しいサイト（Cloudflare）: 白地・薄いグレーの線・大きな数字（lifeplan-cloudflare/design の見本） */
+html[data-site="cf"] {
+  --bb-bg: #ffffff;
+  --bb-cream: #f5f7f9;
+  --lp-ink: #1b1f24;
+  --lp-line: #e7eaee;
+  --lp-soft: #f5f7f9;
+  --lp-primary-soft: #eaf0f5;
+}
+
 @theme inline {
   --color-background: var(--bb-bg);
   --color-foreground: var(--bb-black);

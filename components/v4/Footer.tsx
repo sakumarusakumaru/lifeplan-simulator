@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 
+import { IS_CF } from "@/lib/site";
+
 export function Footer() {
+  if (IS_CF) return <CfFooter />;
   return (
     <footer
       className="px-4 py-4 sm:px-8"
@@ -51,6 +54,28 @@ export function Footer() {
           <span className="ml-auto text-[10px] text-[#0a0a0a]/35">
             © LIFE PLAN SIMULATOR
           </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// 新しいサイト（Cloudflare）のフッター: 薄い地色に、免責とリンクを小さく
+export function CfFooter() {
+  return (
+    <footer className="mt-10 px-4 py-8 sm:px-8" style={{ background: "#f5f7f9", borderTop: "1px solid #e7eaee" }}>
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 text-[12px] leading-relaxed text-[#1b1f24]/65">
+        <p>
+          ライフプランシミュレーターは、個人が作って公開している計算ツールです。作った人はFP・税理士などの資格を持っていません。
+          投資・保険・税金について、個別の助言はしません。結果は入力した条件にもとづく目安で、将来を保証するものではありません。
+          大事な判断は、専門家にご相談ください。
+        </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-bold">
+          <Link href="/terms" className="hover:underline">利用規約</Link>
+          <Link href="/privacy" className="hover:underline">プライバシーポリシー</Link>
+          <a href="https://note.com/gachi_lifeplan" target="_blank" rel="noopener noreferrer" className="hover:underline">作った人（note）</a>
+          <a href="https://x.com/gachi_lifeplan" target="_blank" rel="noopener noreferrer" className="hover:underline">X</a>
+          <span className="ml-auto font-normal text-[#1b1f24]/45">入力した数字は、このブラウザの外に出ません</span>
         </div>
       </div>
     </footer>

@@ -1,7 +1,9 @@
 import Link from "next/link";
 
+import { IS_CF, SITE_NAME } from "@/lib/site";
+
 export const metadata = {
-  title: "利用規約 ／ LIFE PLAN SIMULATOR",
+  title: `利用規約${IS_CF ? "｜" : " ／ "}${SITE_NAME}`,
 };
 
 export default function TermsPage() {
@@ -24,7 +26,7 @@ export default function TermsPage() {
         <div className="flex flex-col gap-5 text-[13px] leading-relaxed text-[#0a0a0a]/80">
           <Section title="第1条（適用）">
             <p>
-              本規約は、本サイト「LIFE PLAN SIMULATOR」（以下「本サイト」）の利用条件を定めるものです。
+              本規約は、本サイト「{SITE_NAME}」（以下「本サイト」）の利用条件を定めるものです。
               利用者は本サイトを利用することにより、本規約に同意したものとみなします。
             </p>
           </Section>

@@ -1,7 +1,9 @@
 import Link from "next/link";
 
+import { IS_CF, SITE_NAME } from "@/lib/site";
+
 export const metadata = {
-  title: "プライバシーポリシー ／ LIFE PLAN SIMULATOR",
+  title: `プライバシーポリシー${IS_CF ? "｜" : " ／ "}${SITE_NAME}`,
 };
 
 export default function PrivacyPage() {
@@ -24,7 +26,7 @@ export default function PrivacyPage() {
         <div className="flex flex-col gap-5 text-[13px] leading-relaxed text-[#0a0a0a]/80">
           <Section title="基本方針">
             <p>
-              本サイト「LIFE PLAN SIMULATOR」は、利用者のプライバシーを最大限尊重するため、
+              本サイト「{SITE_NAME}」は、利用者のプライバシーを最大限尊重するため、
               <span className="font-bold">利用者の入力データを運営者のサーバーへ一切送信しない設計</span>
               を採用しています。
             </p>
@@ -62,14 +64,14 @@ export default function PrivacyPage() {
           <Section title="3. アクセスログ（ホスティング事業者）">
             <p>
               本サイトはホスティングサービス
-              <span className="font-bold">Vercel Inc.</span>
-              のインフラ上で配信されています。Vercel 側では、サイトの安定運用・不正利用防止の目的で、
+              <span className="font-bold">{IS_CF ? "Cloudflare, Inc." : "Vercel Inc."}</span>
+              のインフラ上で配信されています。{IS_CF ? "Cloudflare" : "Vercel"} 側では、サイトの安定運用・不正利用防止の目的で、
               利用者のIPアドレス・ユーザーエージェント（ブラウザ種別）・参照元URL・アクセス日時等の技術ログが自動的に記録される場合があります。
             </p>
             <p className="mt-2">
-              これらは Vercel 社の
+              これらは {IS_CF ? "Cloudflare" : "Vercel"} 社の
               <a
-                href="https://vercel.com/legal/privacy-policy"
+                href={IS_CF ? "https://www.cloudflare.com/privacypolicy/" : "https://vercel.com/legal/privacy-policy"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold underline hover:text-[#c8383a]"
@@ -82,7 +84,7 @@ export default function PrivacyPage() {
 
           <Section title="4. アクセス解析・広告">
             <p>
-              本サイトは、サイトの改善のために Vercel Web Analytics（Vercel Inc. の個人を特定しないアクセス解析）を利用しています。
+              本サイトは、サイトの改善のために {IS_CF ? "Cloudflare Web Analytics（Cloudflare, Inc." : "Vercel Web Analytics（Vercel Inc."} の個人を特定しないアクセス解析）を利用しています。
               集めるのは、どのページが何回見られたか、おおよその国・地域、端末やブラウザの種類などの集計だけです。
               Cookie は使いません。入力した数字（年収・資産・家族の情報など）は、解析にも一切送られません。
               Google Analytics などのほかの解析ツールは利用していません。広告も配信していません。

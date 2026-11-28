@@ -9,20 +9,24 @@ import { Footer } from "@/components/v4/Footer";
 import { GuideFlow } from "@/components/v4/GuideFlow";
 import { HeaderMenu } from "@/components/v4/HeaderMenu";
 import { InputProgress } from "@/components/v4/InputProgress";
+import { CARD } from "@/components/v4/frame";
 import type { PlanInput } from "@/lib/v4/calc/types";
 import { anonymizePlan } from "@/lib/v4/calc/anonymize";
 import { DEFAULT_PLAN, EMPTY_PLAN } from "@/lib/v4/calc/defaults";
 import { migrateV3Plan, normalizePlan, usePlanStore } from "@/store/v4/plan-store";
 import { parseHandoverSecrets, useSecretStore } from "@/store/v4/secret-store";
 import { useUiStore } from "@/store/v4/ui-store";
+import { IS_CF, hasScreen } from "@/lib/site";
 
-const TABS = [
-  { href: "/v6/detail", label: "入力" },
-  { href: "/v6/result", label: "レポート" },
-  { href: "/v6/suggest", label: "比較" },
-  { href: "/v6/risk", label: "もしも" },
-  { href: "/v6/handover", label: "のこす" },
+const ALL_TABS = [
+  { href: "/v6/detail", label: "入力", short: "入力" },
+  { href: "/v6/result", label: "レポート", short: "レポート" },
+  { href: "/v6/suggest", label: "比較", short: "比較" },
+  { href: "/v6/risk", label: "もしも", short: "もしも", screen: "risk" as const },
+  { href: "/v6/handover", label: "のこす", short: "のこす", screen: "handover" as const },
 ];
+// 新しいサイト（Cloudflare）では、公開した画面のタブだけを出す（lib/site.ts）
+const TABS = ALL_TABS.filter((t) => !("screen" in t) || !t.screen || hasScreen(t.screen));
 
 export default function V5Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -44,6 +48,8 @@ export default function V5Layout({ children }: { children: React.ReactNode }) {
     if (planHydrated && uiHydrated && unlocked === null)
       setUnlocked(!!plan.selfBirth);
   }, [planHydrated, uiHydrated, unlocked, plan.selfBirth, setUnlocked]);
+  // 新しいサイトでまだ公開していない画面（もしも・のこす）は、準備中の案内を出す
+  const upcoming = ALL_TABS.find((t) => "screen" in t && t.screen && !hasScreen(t.screen) && pathname.startsWith(t.href));
   const gated =
     planHydrated &&
     uiHydrated &&
@@ -180,9 +186,8 @@ export default function V5Layout({ children }: { children: React.ReactNode }) {
 
   // ステップのタブ。PCではヘッダー1段目に、スマホでは独立した行に出す
   // スマホ用のタブ: 4等分のセグメント。短い名前でスクロールせずに全部見える
-  const SHORT = ["入力", "レポート", "比較", "もしも", "のこす"];
   const renderMobileTabs = () => (
-    <nav className="grid grid-cols-5 gap-0.5 rounded-xl bg-white p-1" style={{ border: "1.5px solid #0a0a0a30" }}>
+    <nav className="grid gap-0.5 rounded-xl bg-white p-1" style={{ border: "1.5px solid #0a0a0a30", gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))` }}>
       {TABS.map((tab, i) => {
         const active = i === activeIdx;
         return (
@@ -193,7 +198,7 @@ export default function V5Layout({ children }: { children: React.ReactNode }) {
             className="flex flex-col items-center justify-center rounded-lg py-1 transition-colors"
             style={{ background: active ? "var(--lp-primary)" : "transparent", color: active ? "#ffffff" : "#0a0a0a" }}
           >
-            <span className="whitespace-nowrap py-1 text-[11px] font-bold leading-none">{SHORT[i]}</span>
+            <span className="whitespace-nowrap py-1 text-[11px] font-bold leading-none">{tab.short}</span>
           </Link>
         );
       })}
@@ -237,24 +242,35 @@ export default function V5Layout({ children }: { children: React.ReactNode }) {
       <header
         ref={headerRef}
         className="fixed inset-x-0 top-0 z-50 print:static"
-        style={{ background: "#ffffff", borderBottom: "1.5px solid #0a0a0a" }}
+        style={{ background: "#ffffff", borderBottom: IS_CF ? "1px solid #e7eaee" : "1.5px solid #0a0a0a" }}
       >
         <div className="flex items-center gap-3 px-4 py-2 sm:px-8">
           <Link
             href="/"
             className="shrink-0 text-sm font-bold uppercase tracking-[0.18em] text-[#0a0a0a] transition-colors hover:text-[#cf7a4a]"
           >
-            LIFE PLAN<span className="hidden lg:inline"> SIMULATOR</span>{" "}
-            <span
-              style={{
-                fontSize: "0.75em",
-                fontWeight: 400,
-                color: "#0a0a0a66",
-                letterSpacing: "0.08em",
-              }}
-            >
-              ver6
-            </span>
+            {IS_CF ? (
+              <span className="normal-case tracking-normal">
+                ライフプラン<span style={{ color: "var(--lp-primary)" }}>シミュレーター</span>
+                <span className="ml-1.5 hidden rounded-full px-2 py-0.5 align-middle text-[10px] sm:inline" style={{ background: "var(--lp-primary-soft)", color: "var(--lp-primary-dark)" }}>
+                  作っている途中
+                </span>
+              </span>
+            ) : (
+              <>
+                LIFE PLAN<span className="hidden lg:inline"> SIMULATOR</span>{" "}
+                <span
+                  style={{
+                    fontSize: "0.75em",
+                    fontWeight: 400,
+                    color: "#0a0a0a66",
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  ver6
+                </span>
+              </>
+            )}
           </Link>
 
           <span className="hidden text-[#0a0a0a]/30 sm:inline">|</span>
@@ -346,7 +362,20 @@ export default function V5Layout({ children }: { children: React.ReactNode }) {
           {example30.toLocaleString()}万円。入力欄の金額はそのままです。
         </div>
       ) : null}
-      {gated ? (
+      {upcoming ? (
+        <main className="px-4 py-12 sm:px-8">
+          <div className="mx-auto flex max-w-xl flex-col gap-3 p-6" style={CARD}>
+            <p className="text-[12px] font-bold" style={{ color: "var(--lp-primary)" }}>準備中</p>
+            <h1 className="text-xl font-bold">「{upcoming.label}」は、いま作っているところです</h1>
+            <p className="text-[13px] leading-relaxed text-[#0a0a0a]/70">
+              公開したら、トップページでお知らせします。いまは「入力」「レポート」「比較」が使えます。
+            </p>
+            <Link href="/v6/result" className="mt-2 self-start rounded-lg px-5 py-2.5 text-sm font-bold text-white" style={{ background: "var(--lp-primary)" }}>
+              レポートを見る →
+            </Link>
+          </div>
+        </main>
+      ) : gated ? (
         <main className="px-4 py-8 sm:px-8">
           <div className="mx-auto max-w-3xl">
             <InputProgress mode="gate" />

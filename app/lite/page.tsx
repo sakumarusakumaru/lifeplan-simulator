@@ -8,6 +8,7 @@ import { LiteBar, LiteResult } from "@/components/lite/LiteResult";
 import { sendToV4 } from "@/components/lite/sendToV4";
 import { ConsentDialog } from "@/components/v4/ConsentDialog";
 import { useLiteStore } from "@/store/lite/lite-store";
+import { IS_CF } from "@/lib/site";
 
 // Lite: 4枚のカード（と任意の2枚）を入れるだけで、右（スマホは下）に結果がすぐ出る
 export default function LitePage() {
@@ -22,12 +23,19 @@ export default function LitePage() {
   };
 
   return (
-    <main className="min-h-screen px-4 pb-24 pt-6 sm:px-8 lg:pb-16" style={{ background: "#f0f0ee" }}>
+    <main className="min-h-screen px-4 pb-24 pt-6 sm:px-8 lg:pb-16" style={{ background: IS_CF ? "#ffffff" : "#f0f0ee" }}>
       <ConsentDialog />
       <div className="mx-auto max-w-6xl">
-        <header className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#0a0a0a] pb-3">
+        <header className={`mb-5 flex flex-wrap items-end justify-between gap-3 pb-3 ${IS_CF ? "border-b border-[#e7eaee]" : "border-b-2 border-[#0a0a0a]"}`}>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#0a0a0a]/50">LIFE PLAN SIMULATOR Lite</p>
+            {IS_CF ? (
+              <Link href="/" className="text-[13px] font-extrabold">
+                ライフプラン<span style={{ color: "var(--lp-primary)" }}>シミュレーター</span>
+                <span className="ml-1 text-[#0a0a0a]/45">Lite</span>
+              </Link>
+            ) : (
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#0a0a0a]/50">LIFE PLAN SIMULATOR Lite</p>
+            )}
             <h1 className="text-2xl font-bold leading-tight text-[#0a0a0a] sm:text-3xl">3分で、100歳までのお金をざっくり</h1>
             <p className="mt-1 text-[12px] leading-relaxed text-[#0a0a0a]/65">
               01〜04の4枚に答えるだけ（05・06は、わかれば）。わからない数字は、だいたいで大丈夫です。

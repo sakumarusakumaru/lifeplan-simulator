@@ -9,10 +9,17 @@ import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "LifePlan Simulator",
-  description: "人生のお金、ちゃんと描こう。あなたの今と、これからの暮らしを数字で見える化するシンプルなライフプランシミュレーター。",
-};
+import { IS_CF } from "@/lib/site";
+
+export const metadata: Metadata = IS_CF
+  ? {
+      title: "ライフプランシミュレーター｜100歳まで、お金はたりる？",
+      description: "年齢と年収と毎月の生活費から、100歳までお金が足りるかを試算します。夫婦それぞれの税金・年金・NISA・住宅ローンまで。無料・登録なし。入力した数字はブラウザの外に出ません。",
+    }
+  : {
+      title: "LifePlan Simulator",
+      description: "人生のお金、ちゃんと描こう。あなたの今と、これからの暮らしを数字で見える化するシンプルなライフプランシミュレーター。",
+    };
 
 export default function RootLayout({
   children,
@@ -23,11 +30,13 @@ export default function RootLayout({
     <html
       lang="ja"
       className="h-full antialiased"
+      data-site={IS_CF ? "cf" : undefined}
     >
       <body className="flex min-h-full flex-col">
         {children}
-        {/* 個人を特定しないアクセス解析（Cookie なし。入力した数字は送らない）。プライバシーポリシー4章 */}
-        <Analytics />
+        {/* 個人を特定しないアクセス解析（Cookie なし。入力した数字は送らない）。プライバシーポリシー4章。
+            新しいサイト（Cloudflare）は Cloudflare Web Analytics を Cloudflare の管理画面でオンにする（コードは要らない） */}
+        {IS_CF ? null : <Analytics />}
       </body>
     </html>
   );

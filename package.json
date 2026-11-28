@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cf": "STATIC_EXPORT=1 NEXT_PUBLIC_SITE=cf next build && node scripts/cf/finish.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test tests/*.test.ts"

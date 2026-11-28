@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 
+import { IS_CF } from "@/lib/site";
+
 // 枠・色・記号のルール（ver5.17〜）。同じ階層のものは、同じ見た目で見せる。
 //
 // 1. 枠（階層ごとに1種類。黒い枠を並べない）
@@ -39,7 +41,10 @@ export const INFO = "#8fc1e0";
 export const LINE_SOFT = "#0a0a0a1f"; // カードの線
 export const INNER_BG = "#f4f4f2"; // 中箱の地色
 
-export const CARD: CSSProperties = { background: "#ffffff", border: `2px solid ${LINE_SOFT}`, borderRadius: 12 };
+// 新しいサイト（Cloudflare）は線を細く・角を丸く（lib/site.ts）
+export const CARD: CSSProperties = IS_CF
+  ? { background: "#ffffff", border: "1px solid #e7eaee", borderRadius: 16 }
+  : { background: "#ffffff", border: `2px solid ${LINE_SOFT}`, borderRadius: 12 };
 export const INNER: CSSProperties = { background: INNER_BG, borderRadius: 10 };
 export const INNER2: CSSProperties = { background: "#ffffff", borderRadius: 8 };
 

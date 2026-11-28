@@ -10,6 +10,7 @@ import { useLiteStore } from "@/store/lite/lite-store";
 import { GREEN, INK, RED, man } from "./controls";
 import { LiteChart } from "./LiteChart";
 import { sendToV4 } from "./sendToV4";
+import { hasScreen } from "@/lib/site";
 
 export function LiteResult() {
   // 入力中は前の結果を出したまま、計算が追いついたら差し替える（打つたびに固まらないように）
@@ -193,7 +194,7 @@ export function LiteResult() {
       >
         <span className="min-w-0">
           <span className="block text-[14px] font-bold">もっと詳しく調べたい方は「ライフプランシミュレーター 詳細版」へ</span>
-          <span className="block text-[11px] text-white/65">この入力のまま、保険・教育の進路・もしもの備えまで</span>
+          <span className="block text-[11px] text-white/65">{hasScreen("risk") ? "この入力のまま、保険・教育の進路・もしもの備えまで" : "この入力のまま、夫婦の働き方・教育の進路・住宅ローン・年金の受け取り方まで"}</span>
         </span>
         <span className="shrink-0 rounded-lg px-3 py-1.5 text-[12px] font-bold" style={{ background: "#fff", color: INK }}>
           開く →

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useVBase } from "@/components/v4/useVBase";
+import { hasScreen } from "@/lib/site";
 
 // 初回訪問者向けのインタラクティブな使い方ガイド。
 // 最後のステップで免責に同意すると ver4 の入力へ進む。
@@ -307,7 +308,7 @@ function StepInput() {
         <Kicker>INPUT</Kicker>
         <h2 className="text-xl font-bold text-[#0a0a0a]">入力は上から4つのブロック</h2>
         <p className="mt-1 text-sm leading-relaxed text-[#0a0a0a]/70">
-          4つのブロックを1つずつ入れていきます。本人の生年月日を入れた時点から、入力欄の横（スマホは画面の下）に試算とグラフが出て、入れるたびに変わります。最後まで入れて「入力完了」を押すと、レポート・比較・もしもが開きます。番号を押して、それぞれ何を入れるか見てみましょう。
+          4つのブロックを1つずつ入れていきます。本人の生年月日を入れた時点から、入力欄の横（スマホは画面の下）に試算とグラフが出て、入れるたびに変わります。最後まで入れて「入力完了」を押すと、レポート・比較{hasScreen("risk") ? "・もしも" : ""}が開きます。番号を押して、それぞれ何を入れるか見てみましょう。
         </p>
       </div>
       <div className="grid grid-cols-4 gap-1.5">
@@ -521,7 +522,9 @@ const SPOTS = [
   { no: 1, title: "結果のまとめ", body: "お金が足りなくなる年齢、金融資産がいちばん少ない年、退職後の1年の収支、最後の年の金融資産。点数はつけず、判断の材料になる数字だけを並べます。" },
   { no: 2, title: "資産推移グラフ", body: "現金・NISA・特定口座・DCなどの内訳が年ごとに積み上がります。赤い線は借入を差し引いた純資産。" },
   { no: 3, title: "制度チェック", body: "NISAの枠を超えた、iDeCoの上限を超えた、退職金とDC一時金の控除が重なった、などを自動で知らせます。" },
-  { no: 4, title: "比較・もしも", body: "「NISAを月+2万」「年金を70歳に繰下げ」などを効果の大きい順に並べます。「もしも」タブでは、亡くなった場合の遺族年金・必要な死亡保障額・相続税と、家族に渡す引き継ぎ書がわかります。" },
+  hasScreen("risk")
+    ? { no: 4, title: "比較・もしも", body: "「NISAを月+2万」「年金を70歳に繰下げ」などを効果の大きい順に並べます。「もしも」タブでは、亡くなった場合の遺族年金・必要な死亡保障額・相続税と、家族に渡す引き継ぎ書がわかります。" }
+    : { no: 4, title: "比較", body: "「NISAを月+2万」「年金を70歳に繰下げ」などを効果の大きい順に並べます。" },
 ];
 
 function Spot({ no, active, onClick }: { no: number; active: boolean; onClick: () => void }) {

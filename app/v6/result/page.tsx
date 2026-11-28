@@ -18,6 +18,7 @@ import { usePlanStore } from "@/store/v4/plan-store";
 import { useSimResult } from "@/store/v4/useSimResult";
 import { useUiStore } from "@/store/v4/ui-store";
 import { deflator } from "@/lib/v4/calc/realValue";
+import { IS_CF, hasScreen } from "@/lib/site";
 
 const fmt = (yen: number) => {
   const sign = yen < 0 ? "-" : "";
@@ -177,7 +178,7 @@ function buildVerdict(
       level: "good",
       headline: `資産計画は非常に良好（最終純資産 ${nwLabel(nw)}）`,
       body:
-        `【現状診断】\n${endAge}歳時点の金融純資産（預金と投資からローンを引いた額）は${fmtMan(nw)}の計算です。相続税がかかりうる規模です（目安は「もしも」の「相続の備え」）。\n\n` +
+        `【現状診断】\n${endAge}歳時点の金融純資産（預金と投資からローンを引いた額）は${fmtMan(nw)}の計算です。相続税がかかりうる規模です${hasScreen("risk") ? "（目安は「もしも」の「相続の備え」）" : ""}。\n\n` +
         `【課題分析】\n無対策のままでは相続時に数千万円規模の納税が発生する可能性があります。法定相続人別の基礎控除を超える分が累進課税の対象になります（1億円超50%、2億円超55%）。\n\n` +
         `【一般に整理される論点】\n・暦年贈与: 年110万円×複数人×複数年で大規模な計画移転。例: 子2人＋孫4人に20年で6,600万円の非課税移転。\n・相続時精算課税制度: 60歳以上の親→18歳以上の子・孫に2,500万円まで贈与時非課税（相続時精算）。2024年から年110万の基礎控除追加。\n・教育資金一括贈与は2026年3月末で終了（新しい贈与には使えない）。\n・結婚・子育て資金贈与: 1,000万円非課税枠（2027年3月末まで）。\n・生命保険活用: 死亡保険金500万円×法定相続人数の非課税枠＋納税資金確保。\n・不動産活用: 評価額が時価より低い特性を活かして相続税評価額を圧縮（過度のタワマン節税は規制強化に注意）。\n\n` +
         `【次のステップ】\nFP・税理士・弁護士等による包括的な相続戦略の構築が論点となる規模です。シミュレーションでの効果検証は年1回程度行われるのが一般的です。`,
@@ -192,7 +193,7 @@ function buildVerdict(
     level: "good",
     headline: `相続まで見据えたい資産規模（最終純資産 ${nwLabel(nw)}）`,
     body:
-      `【現状診断】\n${endAge}歳時点の金融純資産（預金と投資からローンを引いた額）は${fmtMan(nw)}の計算です。相続税の税率が高くなる規模です（目安は「もしも」の「相続の備え」）。\n\n` +
+      `【現状診断】\n${endAge}歳時点の金融純資産（預金と投資からローンを引いた額）は${fmtMan(nw)}の計算です。相続税の税率が高くなる規模です${hasScreen("risk") ? "（目安は「もしも」の「相続の備え」）" : ""}。\n\n` +
       `【課題分析】\n単純な暦年贈与・生命保険活用では対応しきれない規模のため、法人活用・信託・国際分散などを組み合わせた高度な相続戦略が必要です。\n\n` +
       `【一般に整理される論点】\n・資産管理会社（同族会社）の設立: 個人資産を法人化し、株式贈与で計画的に世代移転。事業承継税制（特例措置）も検討余地。\n・家族信託: 認知症リスク対応＋柔軟な資産承継設計。受託者を子に設定し、生前から資産管理を委譲。\n・不動産活用: 賃貸用不動産で評価減（路線価ベース＋小規模宅地等の特例で最大80%減）。\n・生命保険の高額活用: 終身保険で死亡保険金非課税枠＋納税資金確保。一時払終身は5,000万円〜数億円規模。\n・国際分散: 海外資産・海外法人による多角化（ただし租税条約・出国税・相続税の国際課税ルールに留意）。\n・社団・財団法人: 公益寄付による資産圧縮＋社会貢献。\n\n` +
       `【次のステップ】\n専門家チーム（プライベートバンカー・税理士法人・弁護士・行政書士等）による包括的な戦略構築が論点となる規模です。年1回以上の戦略レビューが一般的に行われます。`,
@@ -277,7 +278,7 @@ export default function ResultPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
       {/* レポートヘッダー */}
-      <div className="mb-6 flex items-end justify-between border-b-2 border-[#0a0a0a] pb-3">
+      <div className={`mb-6 flex items-end justify-between pb-3 ${IS_CF ? "border-b border-[#e7eaee]" : "border-b-2 border-[#0a0a0a]"}`}>
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0a0a0a]/50">
             レポート
@@ -291,7 +292,22 @@ export default function ResultPage() {
         </p>
       </div>
 
-      {/* 1. 結果のまとめ（点数はつけず、判断の材料になる数字だけを並べる） */}
+      {/* 1. 結果のまとめ（点数はつけず、判断の材料になる数字だけを並べる）。新しいサイトは答えを大きく出す */}
+      {IS_CF ? (
+        <CfVerdict
+          shortfallAge={result.shortfallAge}
+          endAge={plan.endAge}
+          curAge={plan.curAge}
+          realValue={realValue}
+          lowest={lowest}
+          at65={result.rows.find((r) => r.age === 65)}
+          finalFin={finalFin}
+          finOfRow={finOfRow}
+          retireCf={retireCf}
+          pensionLifeAge={pensionLifeAge}
+          summaryText={summaryText}
+        />
+      ) : (
       <ReportSection no="01" title="結果のまとめ">
         <div className="overflow-hidden rounded-2xl bg-white" style={{ border: `2.5px solid ${result.shortfallAge ? "#cf7a4a" : "#4f86b8"}` }}>
           <div className="px-5 py-4" style={{ background: result.shortfallAge ? "#fdf0e7" : "#e9f2fa" }}>
@@ -343,6 +359,7 @@ export default function ResultPage() {
           </div>
         </div>
       </ReportSection>
+      )}
 
       {/* 2. プロフィール */}
       <ReportSection no="02" title="入力したプロフィール">
@@ -539,6 +556,16 @@ function ReportSection({
   title: string;
   children: React.ReactNode;
 }) {
+  if (IS_CF)
+    return (
+      <section className="mb-10">
+        <div className="mb-3 flex items-baseline gap-2.5">
+          <span className="text-[12px] font-bold tabular-nums text-[#1b1f24]/40">{no}</span>
+          <h2 className="text-[17px] font-bold text-[#1b1f24]">{title}</h2>
+        </div>
+        {children}
+      </section>
+    );
   return (
     <section className="mb-8">
       <div className="mb-3 flex items-center gap-2">
@@ -553,6 +580,92 @@ function ReportSection({
         </p>
       </div>
       {children}
+    </section>
+  );
+}
+
+// 新しいサイト（Cloudflare）の結果のまとめ: 答えをいちばん大きく、数字は3つだけを大きく出す（lifeplan-cloudflare/design の見本2）
+function CfVerdict({
+  shortfallAge,
+  endAge,
+  curAge,
+  realValue,
+  lowest,
+  at65,
+  finalFin,
+  finOfRow,
+  retireCf,
+  pensionLifeAge,
+  summaryText,
+}: {
+  shortfallAge: number | null | undefined;
+  endAge: number;
+  curAge: number;
+  realValue: boolean;
+  lowest: { age: number; value: number };
+  at65: SimulationSummary["rows"][number] | undefined;
+  finalFin: number;
+  finOfRow: (r: SimulationSummary["rows"][number]) => number;
+  retireCf: number | null;
+  pensionLifeAge: number;
+  summaryText: string;
+}) {
+  const color = shortfallAge ? "var(--lp-ng)" : "var(--lp-ok)";
+  const kpis: { k: string; v: string; d: string; alert?: boolean }[] = [];
+  if (at65 && curAge < 65) kpis.push({ k: "65歳の金融資産", v: fmt(finOfRow(at65)), d: "預金と投資の合計", alert: finOfRow(at65) <= 0 });
+  else kpis.push({ k: "いちばん少ない年の金融資産", v: fmt(lowest.value), d: `${lowest.age}歳`, alert: lowest.value <= 0 });
+  kpis.push({ k: `${endAge}歳の金融資産`, v: fmt(finalFin), d: "最後の年", alert: finalFin <= 0 });
+  kpis.push({
+    k: "退職後の1年の収支",
+    v: retireCf === null ? "-" : `${retireCf >= 0 ? "+" : ""}${fmt(retireCf)}`,
+    d: `${pensionLifeAge}歳（年金が始まった後）`,
+    alert: retireCf !== null && retireCf < 0,
+  });
+  return (
+    <section className="mb-10">
+      <p className="text-[13px] text-[#1b1f24]/55">
+        入力した条件のまま進んだ場合（金額は{realValue ? "今の価値" : "その年の金額"}）
+      </p>
+      <p className="mt-2 text-[40px] font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-[56px]" style={{ color }}>
+        {shortfallAge ? (
+          <>
+            {shortfallAge}歳で、
+            <br className="sm:hidden" />
+            足りなくなる。
+          </>
+        ) : (
+          <>
+            {endAge}歳まで、
+            <br className="sm:hidden" />
+            たりる。
+          </>
+        )}
+      </p>
+      <p className="mt-3 text-[14px] leading-relaxed text-[#1b1f24]/65">
+        金融資産がいちばん少ないのは{lowest.age === curAge ? "今年" : `${lowest.age}歳`}。
+        {lowest.value > 0 ? `${fmtMan(lowest.value)}まで下がる計算です。` : "預金と投資がなくなる計算です。"}
+        家・不動産は入れていません。
+      </p>
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {kpis.map((x) => (
+          <div key={x.k} className="rounded-2xl px-5 py-4" style={{ border: "1px solid #e7eaee" }}>
+            <p className="text-[12px] font-bold text-[#1b1f24]/55">{x.k}</p>
+            <p className="mt-1 text-[34px] font-extrabold tabular-nums leading-tight tracking-[-0.02em]" style={{ color: x.alert ? "var(--lp-ng)" : "#1b1f24" }}>
+              {x.v === "-" ? "-" : x.v.replace(/(万|億)$/, "")}
+              <small className="ml-0.5 text-[16px] font-bold">{x.v === "-" ? "" : x.v.endsWith("億") ? "億円" : "万円"}</small>
+            </p>
+            <p className="mt-0.5 text-[12px] text-[#1b1f24]/50">{x.d}</p>
+          </div>
+        ))}
+      </div>
+      {summaryText ? (
+        <div className="mt-5 whitespace-pre-line rounded-2xl px-5 py-4 text-[13px] leading-[1.85] text-[#1b1f24]/80" style={{ background: "#f5f7f9", fontFeatureSettings: "'palt'" }}>
+          {summaryText}
+        </div>
+      ) : null}
+      <p className="mt-3 text-[12px] leading-relaxed text-[#1b1f24]/55">
+        条件を変えたときにどう変わるかは「比較」で試せます。どの選び方がよいかは、暮らし方や考え方によって変わります。
+      </p>
     </section>
   );
 }
@@ -903,7 +1016,7 @@ function OwnerTable({ plan, row }: { plan: PlanInput; row?: SimulationSummary["r
       </table>
       <p className="mt-2 text-[10px] leading-relaxed text-[#0a0a0a]/55">
         現金・預金（{fmtMan(v.cash)}）{Math.round(v.kg / 10000) !== 0 ? `、暗号資産・金（${fmtMan(v.kg)}）` : ""}、自宅・不動産は名義を分けていません。
-        相続の試算では、これらを「本人名義の財産の割合」で分けます（「もしも」の相続の備え）。
+        {hasScreen("risk") ? "相続の試算では、これらを「本人名義の財産の割合」で分けます（「もしも」の相続の備え）。" : null}
       </p>
     </div>
   );
