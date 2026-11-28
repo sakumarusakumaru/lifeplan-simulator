@@ -548,7 +548,7 @@ export function simulate(input: PlanInput, opts: SimulateOptions = {}): Simulati
       if (input.saveDcM > lim.selfMax) {
         warn(
           `dc-limit-${year >= 2027 ? "new" : "old"}`,
-          `DCの本人掛金 月${input.saveDcM.toLocaleString()}円は上限（${lim.note}）を超えるため、${year}年分以降は月${lim.selfMax.toLocaleString()}円で計算しています。`,
+          `DCの本人掛金 月${input.saveDcM.toLocaleString()}円は上限（${lim.note}）を超えるため、${year >= 2027 ? `${year}年分以降は` : `${year}年11月の掛金分までは`}月${lim.selfMax.toLocaleString()}円で計算しています。`,
         );
       }
       dcSelf = age < dcSelfEnd ? selfM * 12 : 0;
@@ -564,7 +564,7 @@ export function simulate(input: PlanInput, opts: SimulateOptions = {}): Simulati
       if (want > lim.selfMax) {
         warn(
           `sp-dc-limit-${year >= 2027 ? "new" : "old"}`,
-          `配偶者のDCの本人掛金 月${want.toLocaleString()}円は上限（${lim.note}）を超えるため、${year}年分以降は月${lim.selfMax.toLocaleString()}円で計算しています。`,
+          `配偶者のDCの本人掛金 月${want.toLocaleString()}円は上限（${lim.note}）を超えるため、${year >= 2027 ? `${year}年分以降は` : `${year}年11月の掛金分までは`}月${lim.selfMax.toLocaleString()}円で計算しています。`,
         );
       }
       // 本人が亡くなったあとは、配偶者が自分で出す掛金は止める（会社掛金は続く）

@@ -284,15 +284,15 @@ const f05: Family = {
     livingM: 25 * MAN,
     specialY: 60 * MAN,
     cashBal: 500 * MAN,
-    ...nisa(1000 * MAN, 10 * MAN, 0, 45),
+    ...nisa(1000 * MAN, 10 * MAN, 0, 60),
     spNisaBal: 1000 * MAN,
     spNisaTsumitateM: 10 * MAN,
-    spNisaEndAge: 44,
+    spNisaEndAge: 59,
   }),
   variants: [
     { id: "q60", label: "60歳まで働く", patch: (p) => p },
     { id: "q50", label: "50歳でサイドFIRE", patch: (p) => ({ ...p, ...fireJobs(50), selfPension: kosei(28, 700 * MAN), spousePension: kosei(27, 480 * MAN), nisaEndAge: 50, spNisaEndAge: 49 }) },
-    { id: "q45", label: "45歳でサイドFIRE", patch: (p) => ({ ...p, ...fireJobs(45), selfPension: kosei(23, 680 * MAN), spousePension: kosei(22, 460 * MAN) }) },
+    { id: "q45", label: "45歳でサイドFIRE", patch: (p) => ({ ...p, ...fireJobs(45), selfPension: kosei(23, 680 * MAN), spousePension: kosei(22, 460 * MAN), nisaEndAge: 45, spNisaEndAge: 44 }) },
   ],
 };
 
@@ -371,6 +371,7 @@ const f09: Family = {
     { id: "base", label: "今のまま（65歳まで）", patch: (p) => p },
     { id: "ideco62", label: "iDeCo月6.2万（65歳まで）", patch: (p) => ({ ...p, saveDcM: 6.2 * MAN, dcJoinAge: 50, saveDcEndAge: 65, dcStartAge: 65 }) },
     { id: "work70", label: "iDeCo月6.2万＋70歳まで働き年金も70歳から", patch: (p) => ({ ...p, saveDcM: 6.2 * MAN, dcJoinAge: 50, saveDcEndAge: 70, dcStartAge: 70, jobs: [job({ start: 24, end: 70, inc: 480 * MAN, raise: 0.5, sev: 600 * MAN, sevAge: 65 })], selfPension: kosei(46, 430 * MAN), penStartA: 70 }) },
+    { id: "wife", label: "70歳まで働く＋妻も厚生年金で年収200万（65歳まで）", patch: (p) => ({ ...p, jobs: [job({ start: 24, end: 70, inc: 480 * MAN, raise: 0.5, sev: 600 * MAN, sevAge: 65 })], selfPension: kosei(46, 430 * MAN), penStartA: 70, spWork: "employee", spJobs: [job({ name: "妻の勤務先", start: 48, end: 65, inc: 200 * MAN, raise: 0 })], spousePension: kosei(17, 200 * MAN) }) },
   ],
 };
 
