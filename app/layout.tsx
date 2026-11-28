@@ -19,6 +19,8 @@ export const metadata: Metadata = IS_CF
   : {
       title: "LifePlan Simulator",
       description: "人生のお金、ちゃんと描こう。あなたの今と、これからの暮らしを数字で見える化するシンプルなライフプランシミュレーター。",
+      // vercel.app の完成版は検索に出さない（案内の中心は Cloudflare の新しいサイト。2026-11-29 さくまるさん決定）
+      robots: { index: false, follow: false },
     };
 
 export default function RootLayout({
