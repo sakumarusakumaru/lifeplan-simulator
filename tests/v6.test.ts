@@ -508,7 +508,7 @@ test("V6-50 繰上返済の「どのローン」は画面の番号どおり（�
   const plan: PlanInput = { ...withLoan, hlParts: [part(0, "self"), part(4000 * MAN, "spouse")], hlPrepays: [{ age: 42, amount: 500 * MAN, kind: "shorten", part: 1 }] };
   const a = simulate({ ...plan, hlPrepays: [] }).rows.find((x) => x.age === 42)!;
   const b = simulate(plan).rows.find((x) => x.age === 42)!;
-  near(b.hlPrepay, 500 * MAN, 1);
+  near(b.hlPrepay ?? 0, 500 * MAN, 1);
   assert.ok(a.hlBal - b.hlBal > 490 * MAN);
 });
 

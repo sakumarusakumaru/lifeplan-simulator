@@ -17,7 +17,7 @@ export default function PrivacyPage() {
           </p>
           <h1 className="text-2xl font-bold text-[#0a0a0a]">プライバシーポリシー</h1>
           <p className="mt-2 text-[11px] text-[#0a0a0a]/55">
-            最終更新日: 2026年10月31日
+            最終更新日: 2026年11月29日
           </p>
         </div>
 
@@ -82,8 +82,10 @@ export default function PrivacyPage() {
 
           <Section title="4. アクセス解析・広告">
             <p>
-              本サイトは Google Analytics その他のアクセス解析ツールを利用していません。
-              広告も配信していません。
+              本サイトは、サイトの改善のために Vercel Web Analytics（Vercel Inc. の個人を特定しないアクセス解析）を利用しています。
+              集めるのは、どのページが何回見られたか、おおよその国・地域、端末やブラウザの種類などの集計だけです。
+              Cookie は使いません。入力した数字（年収・資産・家族の情報など）は、解析にも一切送られません。
+              Google Analytics などのほかの解析ツールは利用していません。広告も配信していません。
             </p>
           </Section>
 

@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/noto-sans-jp";
 
+import { Analytics } from "@vercel/analytics/next";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,7 +24,11 @@ export default function RootLayout({
       lang="ja"
       className="h-full antialiased"
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        {/* 個人を特定しないアクセス解析（Cookie なし。入力した数字は送らない）。プライバシーポリシー4章 */}
+        <Analytics />
+      </body>
     </html>
   );
 }
