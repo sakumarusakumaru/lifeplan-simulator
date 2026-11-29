@@ -667,9 +667,6 @@ function StepStart({ onStart }: { onStart: () => void }) {
       >
         同意してシミュレーターを開始 →
       </button>
-      <p className="text-[11px] leading-relaxed text-[#0a0a0a]/50">
-        以前の版（ver3）で入力したデータがあれば、初回に引き継ぎます。
-      </p>
     </div>
   );
 }

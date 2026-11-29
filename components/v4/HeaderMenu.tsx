@@ -217,12 +217,7 @@ export function HeaderMenu({
             onClick={run(onImport)}
           >
             <span aria-hidden>↑</span>
-            <span className="flex flex-col">
-              <span className="font-bold">保存したデータを読み込む</span>
-              <span className="text-[10px] text-[#0a0a0a]/55">
-                ver3で保存したJSONも読めます
-              </span>
-            </span>
+            <span className="font-bold">保存したデータを読み込む</span>
           </button>
           {onPdf ? (
             <button
