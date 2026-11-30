@@ -105,9 +105,9 @@ export const LITE_DEFAULT: LiteInput = {
 
 // 計算で置いている前提（画面に出す）
 export const LITE_ASSUMPTIONS = {
-  infl: 1.5,        // 物価上昇率（%/年）
+  infl: 2,          // 物価上昇率（%/年）
   investR: 4.0,     // 投資の利回り（%/年）
-  raise: 1.5,       // 昇給率（%/年）＝物価並み
+  raise: 2,         // 昇給率（%/年）＝物価並み
   loanRate: 1.0,    // 住宅ローン金利（%）
   homeTaxY: 10,     // 持ち家の固定資産税（万円/年）
   upkeepMansionM: 3, // マンションの管理費・修繕積立金（万円/月）

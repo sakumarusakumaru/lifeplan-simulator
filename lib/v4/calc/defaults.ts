@@ -10,7 +10,7 @@ export const DEFAULT_PLAN: PlanInput = {
   spouseIncEnd: 60,
   curAge: 35,
   endAge: 100,
-  infl: 1.5,
+  infl: 2,
   taxRate: 20,
   taxRatePen: 10,
   taxMode: "detailed",
@@ -73,7 +73,7 @@ export const DEFAULT_PLAN: PlanInput = {
   dcYears: 10,
 
   childAllowance: true,
-  penIndex: 1.0,                 // 物価1.5%に対しマクロ経済スライドで年金は低めに改定
+  penIndex: 1.4,                 // 物価2%に対しマクロ経済スライドで年金は低めに改定（物価の差の7割。environment.ts と同じ考え方）
   hlDeduct: false,
   hlDeductEndAge: 48,
   hlDeductLimit: 30_000_000,

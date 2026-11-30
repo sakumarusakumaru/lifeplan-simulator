@@ -203,7 +203,7 @@ function StepHow() {
     for (let x = age; x <= 95; x++) {
       pts.push({ age: x, v: a });
       if (x < 65) a = a * (1 + ret / 100) + monthly * 10000 * 12;
-      else a = a * (1 + ret / 100) - gap * 10000 * 12 * Math.pow(1.015, x - age);
+      else a = a * (1 + ret / 100) - gap * 10000 * 12 * Math.pow(1.02, x - age);
     }
     return pts;
   }, [age, savings, monthly, ret, gap]);
@@ -258,7 +258,7 @@ function StepHow() {
           <Slider label="老後、年金で足りない額（月）" value={gap} min={0} max={20} step={0.5} onChange={setGap} format={(v) => `${v}万円`} />
         </div>
         <p className="mt-3 text-[10px] leading-relaxed text-[#0a0a0a]/50">
-          ※ 体験用の単純計算です（物価上昇1.5%・税金なし）。本番の計算とは一致しません。
+          ※ 体験用の単純計算です（物価上昇2%・税金なし）。本番の計算とは一致しません。
         </p>
       </Card>
     </div>

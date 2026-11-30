@@ -31,6 +31,9 @@ function base(selfAge: number, o: Partial<PlanInput>): PlanInput {
     selfBirth: birthOf(selfAge),
     curAge: selfAge,
     endAge: 100,
+    // 記事は物価1.5%で書いてある。サイトの初期値（2%。2026-11-30）とは別に、ここで固定する
+    infl: 1.5,
+    penIndex: 1.0,
     taxMode: "detailed",
     cashFloor: 100 * MAN,
     jukuM: NO_JUKU,

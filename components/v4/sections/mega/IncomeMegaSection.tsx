@@ -569,7 +569,7 @@ export function IncomeMegaSection() {
               value={plan.penIndex ?? 0}
               onChange={(v) => setField("penIndex", v)}
               step={0.1}
-              hint={`将来ずっと平均した目安（初期値1.0%）。年金は物価・賃金に合わせて毎年改定されますが、マクロ経済スライド（年金の伸びを少し抑える仕組み）で、物価（${plan.infl.toFixed(1)}%）より低めになるのが基本です。参考: 2026年度の改定は+1.9%`}
+              hint={`将来ずっと平均した目安（初期値1.4%）。年金は物価・賃金に合わせて毎年改定されますが、マクロ経済スライド（年金の伸びを少し抑える仕組み）で、物価（${plan.infl.toFixed(1)}%）より低めになるのが基本です。参考: 2026年度の改定は+1.9%`}
             />
             <PensionEditor
               kicker="本人"
