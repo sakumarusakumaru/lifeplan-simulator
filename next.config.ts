@@ -18,3 +18,5 @@ async function redirects() {
 }
 
 export default nextConfig;
+
+import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
