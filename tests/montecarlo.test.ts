@@ -10,7 +10,8 @@ import type { PlanInput } from "@/lib/v4/calc/types";
 
 const MAN = 10000;
 // 35歳・配偶者32歳のサンプル（engine.test.ts と同じ）。生活費月20万で、固定計算では100歳まで足りる
-const base: PlanInput = { ...DEFAULT_PLAN, selfBirth: "1991-05-10", spouseBirth: "1994-08-01", curAge: 35, livingM: 20 * MAN };
+// 物価と年金の改定率は、初期値（2026-11-30 に 2%・1.4% へ変更）に左右されないよう、作ったときの値に固定する
+const base: PlanInput = { ...DEFAULT_PLAN, selfBirth: "1991-05-10", spouseBirth: "1994-08-01", curAge: 35, livingM: 20 * MAN, infl: 1.5, penIndex: 1.0 };
 
 test("MC-01 乱数の種は固定: 同じ入力なら毎回まったく同じ結果（既定は1,000通り）", () => {
   const a = runMonteCarlo(base, "balanced");

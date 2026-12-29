@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { liteAccuracy, liteBase, liteResult } from "@/lib/lite/result";
+import { liteAccuracy, liteBase, liteEvents, liteResult } from "@/lib/lite/result";
 import { liteToPlan } from "@/lib/lite/toPlan";
 import { LITE_DEFAULT, type LiteInput } from "@/lib/lite/types";
 
@@ -11,7 +11,7 @@ const MAN = 10000;
 const Y = new Date().getFullYear();
 const q = (o: Partial<LiteInput>): LiteInput => ({ ...LITE_DEFAULT, ...o });
 
-test("LITE-01 年齢は1月1日生まれとみなし、年収（万円）は円に。前提は物価1.5%・昇給1.5%・100歳まで", () => {
+test("LITE-01 年齢は1月1日生まれとみなし、年収（万円）は円に。前提は物価2%・昇給2%・100歳まで", () => {
   // 40歳・年収600万・配偶者38歳（会社員・年収300万）・子5歳、65歳まで働く
   //   誕生日: 本人 (今年−40)-01-01、配偶者 (今年−38)-01-01、子 (今年−5)-01-01・本人35歳のときの子（offset 35）
   //   会社員の厚生年金: 22歳から65歳まで → 43年、平均年収600万
@@ -20,15 +20,15 @@ test("LITE-01 年齢は1月1日生まれとみなし、年収（万円）は円�
   assert.equal(p.spouseBirth, `${Y - 38}-01-01`);
   assert.equal(p.curAge, 40);
   assert.equal(p.endAge, 100);
-  assert.equal(p.infl, 1.5);
+  assert.equal(p.infl, 2);
   assert.equal(p.jobs[0].inc, 6_000_000);
-  assert.equal(p.jobs[0].raise, 1.5);
+  assert.equal(p.jobs[0].raise, 2);
   // ver5.11: 60歳からの年収は既定で「60歳のときの年収×7割」の別の勤務に分ける（再雇用などで下がる分）
-  //   60歳のときの年収 600万×1.015^20 = 8,081,130 → ×0.7 = 5,656,791、その後は昇給なし
+  //   60歳のときの年収 600万×1.02^20 = 8,915,684 → ×0.7 = 6,240,979、その後は昇給なし
   assert.equal(p.jobs[0].end, 60);
   assert.equal(p.jobs[1].start, 60);
   assert.equal(p.jobs[1].end, 65);
-  assert.equal(p.jobs[1].inc, 5_656_791);
+  assert.equal(p.jobs[1].inc, 6_240_979);
   assert.equal(p.jobs[1].raise, 0);
   // 「今と同じ」を選ぶと、65歳まで1つの勤務のまま
   const same = liteToPlan(q({ age: 40, income: 600, retireAge: 65, after60Pct: 100 }));
@@ -180,4 +180,17 @@ test("LITE-09 足りない人の積立・足りる人の余裕は、0.5万円き
   assert.ok(room >= 0 && room <= 50 && isStep(room), `room=${room}`);
   assert.equal(liteBase({ ...rich, livingM: rich.livingM + room }).shortfallAge, null);
   if (room < 50) assert.notEqual(liteBase({ ...rich, livingM: rich.livingM + room + 0.5 }).shortfallAge, null);
+});
+
+test("LITE-10 グラフのできごと: 60歳で年収が下がる人の「働き終わる」は、働き終わる年齢にだけ付く", () => {
+  const at = (o: Partial<LiteInput>, age: number) => liteEvents(liteToPlan(q({ age: 42, income: 650, retireAge: 65, ...o }))).find((e) => e.age === age)?.label ?? "";
+  // 65歳まで働き、60歳から7割: 60歳は年収が下がるだけ、65歳で働き終わる
+  assert.equal(at({}, 60), "年収が下がる（再雇用など）");
+  assert.match(at({}, 65), /働き終わる/);
+  assert.doesNotMatch(at({}, 65), /60歳から退職/);
+  // 年収が変わらない人・60歳で働き終わる人・自営業は、働き終わる年齢に1つだけ
+  assert.equal(at({ after60Pct: 100 }, 60), "");
+  assert.match(at({ after60Pct: 100 }, 65), /働き終わる/);
+  assert.equal(at({ retireAge: 60 }, 60), "働き終わる");
+  assert.match(at({ work: "self" }, 65), /働き終わる/);
 });

@@ -88,9 +88,15 @@ export function liteResult(q: LiteInput) {
 
 // グラフに付ける、その人のできごと（子どもの大学入学・家を買う・ローン完済・働き終わる・年金など）
 export function liteEvents(plan: PlanInput): { age: number; label: string }[] {
+  // 60歳で年収が下がる人は勤務が2つに分かれている（toPlan.ts）。1つ目の終わりは退職ではない
+  const split = plan.jobs.length > 1;
   const ev = generateLifeEvents(plan).map((e) => ({
     age: e.age,
-    label: e.label.replace(/^(勤務先|事業)退職/, "働き終わる").replace("年金受給", "年金が始まる").replace("配偶者年金", "配偶者の年金が始まる"),
+    label: e.label
+      .replace(/^(勤務先|事業)退職/, split ? "年収が下がる（再雇用など）" : "働き終わる")
+      .replace("60歳から退職", "働き終わる")
+      .replace("年金受給", "年金が始まる")
+      .replace("配偶者年金", "配偶者の年金が始まる"),
   }));
   if (plan.homeBuyAge && plan.homeBuyAge > plan.curAge) ev.push({ age: plan.homeBuyAge, label: "家を買う" });
   // 同じ年齢はまとめる
