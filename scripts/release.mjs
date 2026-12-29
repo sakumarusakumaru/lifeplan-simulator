@@ -17,6 +17,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITES = { Vercel: "https://lifeplan-simulator-jp.vercel.app", Cloudflare: "https://gachi-lifeplan.pages.dev" };
 const CF_PROJECT = "gachi-lifeplan";
+// 新しいサイトがあるアカウント（gachi.lifeplan@gmail.com）。wrangler は前に使ったアカウントを覚えていて、
+// ログインし直してもそちらを見に行くことがあるので、番号で固定する（秘密の値ではない）
+const CF_ENV = { CLOUDFLARE_ACCOUNT_ID: "128e749a72a5be51cc41ec10a764684f" };
 const bin = (n) => join(ROOT, "node_modules/.bin", n);
 const mode = process.argv[2] ?? "";
 if (!["", "--check", "--status"].includes(mode)) throw new Error(`知らない指定です: ${mode}`);
@@ -96,11 +99,11 @@ async function main() {
   if (stale) await must("部品の入れ直し", "npm", ["ci", "--no-audit", "--no-fund"]);
 
   // Cloudflare に送れる状態か（ログインと、アカウントが合っているか）
-  const cf = await run(bin("wrangler"), ["pages", "project", "list"], { cwd: tmpdir() });
+  const cf = await run(bin("wrangler"), ["pages", "project", "list"], { cwd: tmpdir(), env: CF_ENV });
   const cfReady = cf.ok && cf.out.includes(CF_PROJECT);
   if (cfReady) say("  OK Cloudflare のログイン");
   else {
-    const why = cf.ok ? `このアカウントに ${CF_PROJECT} がありません` : /authenticat|CLOUDFLARE_API_TOKEN|log ?in/i.test(cf.out) ? "Cloudflare にログインしていません（npx wrangler login → gachi.lifeplan@gmail.com で Allow）" : `Cloudflare を確認できません\n${cf.out.slice(-800)}`;
+    const why = cf.ok ? `このアカウントに ${CF_PROJECT} がありません` : /authenticat|CLOUDFLARE_API_TOKEN|log ?in/i.test(cf.out) ? "Cloudflare にログインしていないか、別のアカウントです（npx wrangler login → gachi.lifeplan@gmail.com で Allow）" : `Cloudflare を確認できません\n${cf.out.slice(-800)}`;
     if (!check) throw new Stop(why);
     say(`  未 ${why}`);
   }
@@ -127,7 +130,7 @@ async function main() {
 
   say("3. Cloudflare");
   // このフォルダの wrangler.jsonc は別の試し用なので、読まれない場所で動かす
-  await must("送る", bin("wrangler"), ["pages", "deploy", join(ROOT, "out"), "--project-name", CF_PROJECT, "--branch", "main", "--commit-hash", await git("rev-parse", "HEAD"), "--commit-message", `release ${sha}`], { cwd: tmpdir() });
+  await must("送る", bin("wrangler"), ["pages", "deploy", join(ROOT, "out"), "--project-name", CF_PROJECT, "--branch", "main", "--commit-hash", await git("rev-parse", "HEAD"), "--commit-message", `release ${sha}`], { cwd: tmpdir(), env: CF_ENV });
   await waitFor("Cloudflare", sha, 3);
 
   say("4. 仕上げの確認");
