@@ -11,16 +11,21 @@ import "./globals.css";
 
 import { IS_CF } from "@/lib/site";
 
+// どの版が公開されているかの印（コミットの番号）。2つのサイトがそろっているかを scripts/release.mjs が見る
+const build = { build: (process.env.BUILD_SHA ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "dev").slice(0, 7) };
+
 export const metadata: Metadata = IS_CF
   ? {
       title: "ライフプランシミュレーター｜100歳まで、お金はたりる？",
       description: "年齢と年収と毎月の生活費から、100歳までお金が足りるかを試算します。夫婦それぞれの税金・年金・NISA・住宅ローンまで。無料・登録なし。入力した数字はブラウザの外に出ません。",
+      other: build,
     }
   : {
       title: "LifePlan Simulator",
       description: "人生のお金、ちゃんと描こう。あなたの今と、これからの暮らしを数字で見える化するシンプルなライフプランシミュレーター。",
       // vercel.app の完成版は検索に出さない（案内の中心は Cloudflare の新しいサイト。2026-11-29 さくまるさん決定）
       robots: { index: false, follow: false },
+      other: build,
     };
 
 export default function RootLayout({

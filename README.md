@@ -43,7 +43,7 @@ ver4 で何を直したかは `docs/2026_1026_ver4_FPレビュー_ver1.md` を�
 | スタイル | Tailwind CSS v4 |
 | 状態管理 | Zustand（localStorage永続化） |
 | グラフ | Recharts |
-| デプロイ | Vercel |
+| デプロイ | Vercel（完成版）と Cloudflare Pages（新しいサイト）。`npm run release` で両方まとめて |
 
 ---
 
@@ -101,6 +101,21 @@ npx tsc --noEmit
 # プロダクションビルド
 npm run build
 ```
+
+---
+
+## 公開（2つのサイトをまとめて）
+
+コードは1つ。Vercel の完成版と Cloudflare の新しいサイト（https://gachi-lifeplan.pages.dev ）は、ビルドのときのスイッチだけが違う（`lib/site.ts`）。
+
+```bash
+# コミットしてから
+npm run release
+```
+
+- テスト・型・両方のビルド・Cloudflare のログインを確かめてから送る。1つでも落ちたら、どちらにも送らない
+- main に直接 push すると Vercel だけが新しくなるので、公開は必ず `npm run release` で
+- 送らずに確認だけ: `npm run release:check`、いま出ている版を見る: `npm run release:status`
 
 ---
 
